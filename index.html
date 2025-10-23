@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+  <title>BTC Hybrid — Neon</title>
+  <meta name="theme-color" content="#070b1a">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Splash -->
+  <div id="splash" class="splash show">
+    <div class="splash-card">
+      <div class="spinner"></div>
+      <h2>BTC HYBRID</h2>
+      <p>تهيئة الواجهة…</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="icon" class="logo"/>
+      <div>
+        <h1>BTC Hybrid</h1>
+        <small class="muted">ماسح مفاتيح ذكي — أوفلاين بعد التحميل</small>
+      </div>
+    </div>
+    <div class="toolbar">
+      <span id="netBadge" class="badge">الحالة: غير معروف</span>
+      <button id="themeBtn" class="chip">🌗</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Setup Card -->
+    <section id="setupCard" class="card">
+      <h3>إعداد المكتبات</h3>
+      <p class="muted">اختر طريقة تجهيز مكتبات التشفير (مرة واحدة).</p>
+      <div class="grid-2">
+        <button id="btnDownload" class="btn">🔽 تنزيل تلقائي</button>
+        <button id="btnManual" class="btn ghost">📂 رفع يدوي</button>
+      </div>
+      <div id="manualBox" class="manual hidden">
+        <p class="muted">ارفع الملفات التالية بصيغة <b>.js</b>:</p>
+        <ul class="muted mono small">
+          <li>secp256k1.js</li>
+          <li>sha256.js</li>
+          <li>ripemd160.js</li>
+        </ul>
+        <input id="libFiles" type="file" multiple accept=".js"/>
+        <button id="btnSaveLibs" class="btn">📦 حفظ الملفات</button>
+      </div>
+      <div class="progress"><span id="p1"></span></div>
+      <pre id="setupLog" class="log mono">جاهز…</pre>
+      <div class="row">
+        <button id="btnEnter" class="btn success" disabled>✅ دخول للتطبيق</button>
+        <button id="btnClearLibs" class="btn danger ghost">🗑️ مسح المكتبات</button>
+      </div>
+      <small id="libState" class="muted">الحالة: غير مُحمّلة</small>
+    </section>
+
+    <!-- App Card -->
+    <section id="appCard" class="card hidden">
+      <h3>لوحة التحكم</h3>
+      <div class="grid-2">
+        <div>
+          <label>بداية النطاق (HEX 64)</label>
+          <input id="startHex" placeholder="0000..0001"/>
+        </div>
+        <div>
+          <label>نهاية النطاق (HEX 64)</label>
+          <input id="endHex" placeholder="0000..FFFF"/>
+        </div>
+      </div>
+      <label>قائمة العناوين (Target) — سطر لكل عنوان</label>
+      <textarea id="targets" placeholder="1BoatSLRHtKNngkdXEeobR76b53LETtpyT"></textarea>
+
+      <div class="grid-2">
+        <div>
+          <label>حجم الدفعة</label>
+          <input id="blockSize" type="number" value="10000"/>
+        </div>
+        <div>
+          <label>مفاتيح/مرحلة</label>
+          <input id="phaseLimit" type="number" value="2000000"/>
+        </div>
+        <div>
+          <label>مؤقت الاستئناف (ث)</label>
+          <input id="timeoutSec" type="number" value="900"/>
+        </div>
+        <div>
+          <label>استهلاك المعالج</label>
+          <input id="cpuRange" type="range" min="5" max="100" value="50"/>
+          <div class="muted tiny">CPU: <span id="cpuLabel">50%</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="btnStart" class="btn">🚀 بدء</button>
+        <button id="btnContinue" class="btn ghost" disabled>▶ متابعة</button>
+        <button id="btnStop" class="btn danger" disabled>⛔ إيقاف</button>
+        <button id="btnUpdateLibs" class="btn ghost">🔁 تحديث المكتبات</button>
+      </div>
+
+      <div class="progress"><span id="p2"></span></div>
+      <div class="stats muted">
+        المحفوظ: <span id="s_total">0</span> — المتبقي: <span id="s_rem">—</span> — السرعة: <span id="s_rate">—</span> — العدّ التنازلي: <span id="s_cd">—</span>
+      </div>
+      <pre id="log" class="log mono">جاهز…</pre>
+    </section>
+  </main>
+
+  <footer class="footer muted tiny">
+    © 2025 BTC Hybrid — تصميم نيون — يعمل أوفلاين بعد أول تجهيز للمكتبات. للاستخدام المشروع فقط.
+  </footer>
+
+  <audio id="beep" preload="auto">
+    <source src="data:audio/wav;base64,UklGRl4AAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABYAZGF0YQAAAAAAAP8AAP8A/wD/AP8A/wD/AP8A/wD/AP8A/wAA/wAAAP8AAP8A/wD/AP8A/wD/AP8A/wD/AP8A/wAA/wAAAA==" type="audio/wav">
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>

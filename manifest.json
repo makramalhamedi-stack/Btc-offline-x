@@ -1,0 +1,15 @@
+{
+  "name": "BTC Hybrid",
+  "short_name": "BTC Hybrid",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#070b1a",
+  "theme_color": "#070b1a",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
